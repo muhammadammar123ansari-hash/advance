@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Website | Ammar Developer</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0b0f19;
+      color: white;
+      overflow-x: hidden;
+      transition: 0.5s;
+    }
+
+    /* LIGHT MODE */
+    body.light-mode {
+      background: #f5f5f5;
+      color: #111;
+    }
+
+    body.light-mode header {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    body.light-mode nav a {
+      color: black;
+    }
+
+    body.light-mode nav a:hover {
+      color: #0077ff;
+    }
+
+    body.light-mode .about-card,
+    body.light-mode .service,
+    body.light-mode .project,
+    body.light-mode .gallery-card,
+    body.light-mode .testimonial,
+    body.light-mode .contact-form {
+      background: rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    body.light-mode footer {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    /* NAVBAR */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 15px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+    }
+
+    header h2 {
+      font-size: 22px;
+      font-weight: bold;
+      color: #00ffcc;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #00ffcc;
+    }
+
+    /* MODE BUTTON */
+    .mode-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #00ffcc;
+      background: transparent;
+      color: #00ffcc;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 13px;
+    }
+
+    .mode-btn:hover {
+      background: #00ffcc;
+      color: black;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(to right, #0b0f19, #121c3a);
+      position: relative;
+      overflow: hidden;
+    }
+
+    body.light-mode .hero {
+      background: linear-gradient(to right, #e3f2ff, #ffffff);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: #00ffcc;
+      border-radius: 50%;
+      filter: blur(200px);
+      opacity: 0.4;
+      top: 20%;
+      left: 10%;
+      animation: glow 5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { transform: scale(1); }
+      to { transform: scale(1.2); }
+    }
+
+    .hero-content {
+      max-width: 900px;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 55px;
+      font-weight: bold;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #00ffcc;
+    }
+
+    .hero p {
+      font-size: 18px;
+      opacity: 0.8;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background: #00ffcc;
+      color: black;
+      font-weight: bold;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+      margin: 10px;
+      box-shadow: 0px 0px 15px rgba(0, 255, 204, 0.6);
+    }
+
+    .btn:hover {
+      transform: translateY(-5px);
+      background: white;
+      box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.6);
+    }
+
+    .btn2 {
+      background: transparent;
+      border: 2px solid #00ffcc;
+      color: #00ffcc;
+    }
+
+    .btn2:hover {
+      background: #00ffcc;
+      color: black;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 100px 60px;
+    }
+
+    .section-title {
+      font-size: 40px;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #00ffcc;
+    }
+
+    body.light-mode .section-title {
+      color: #0077ff;
+    }
+
+    .section-text {
+      text-align: center;
+      max-width: 900px;
+      margin: auto;
+      font-size: 16px;
+      opacity: 0.8;
+      line-height: 1.7;
+    }
+
+    /* ABOUT */
+    .about-box {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .about-card {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: 0.3s;
+    }
+
+    .about-card:hover {
+      transform: translateY(-8px);
+      border: 1px solid #00ffcc;
+      box-shadow: 0px 0px 20px rgba(0, 255, 204, 0.3);
+    }
+
+    .about-card h3 {
+      margin-bottom: 10px;
+      color: #00ffcc;
+    }
+
+    body.light-mode .about-card h3 {
+      color: #0077ff;
+    }
+
+    .about-card p {
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    /* SERVICES */
+    .services-box {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .service {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 25px;
+      border-radius: 15px;
+      transition: 0.3s;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .service:hover {
+      transform: scale(1.05);
+      border: 1px solid #00ffcc;
+    }
+
+    .service h3 {
+      margin: 15px 0;
+      color: #00ffcc;
+    }
+
+    body.light-mode .service h3 {
+      color: #0077ff;
+    }
+
+    .service p {
+      opacity: 0.8;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* PORTFOLIO */
+    .portfolio-box {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .project {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 25px;
+      border-radius: 15px;
+      transition: 0.3s;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .project:hover {
+      transform: translateY(-8px);
+      border: 1px solid #00ffcc;
+      box-shadow: 0px 0px 20px rgba(0, 255, 204, 0.3);
+    }
+
+    .project h3 {
+      color: #00ffcc;
+      margin-bottom: 10px;
+    }
+
+    body.light-mode .project h3 {
+      color: #0077ff;
+    }
+
+    .project p {
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    /* GALLERY */
+    .gallery-box {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .gallery-card {
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .gallery-card:hover {
+      transform: scale(1.05);
+      border: 1px solid #00ffcc;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-card h4 {
+      padding: 15px;
+      color: #00ffcc;
+    }
+
+    body.light-mode .gallery-card h4 {
+      color: #0077ff;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials-box {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .testimonial {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: 0.3s;
+    }
+
+    .testimonial:hover {
+      transform: translateY(-8px);
+      border: 1px solid #00ffcc;
+    }
+
+    .testimonial h3 {
+      color: #00ffcc;
+      margin-bottom: 10px;
+    }
+
+    body.light-mode .testimonial h3 {
+      color: #0077ff;
+    }
+
+    .testimonial p {
+      opacity: 0.85;
+      line-height: 1.6;
+    }
+
+    /* CONTACT */
+    .contact-form {
+      margin-top: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+    }
+
+    body.light-mode .contact-form input,
+    body.light-mode .contact-form textarea {
+      background: rgba(255, 255, 255, 0.8);
+      color: black;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    .contact-form button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: #00ffcc;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+      background: white;
+      transform: translateY(-3px);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: rgba(0,0,0,0.6);
+      opacity: 0.8;
+      font-size: 14px;
+    }
+
+    /* SCROLL ANIMATION */
+    .hidden {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 1s;
+    }
+
+    .show {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+
+    /* WHATSAPP BUTTON */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      padding: 14px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);
+      transition: 0.3s;
+      z-index: 9999;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.08);
+    }
+
+    /* BACK TO TOP */
+    .top-btn {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      background: #00ffcc;
+      color: black;
+      padding: 12px 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+      display: none;
+      z-index: 9999;
+      transition: 0.3s;
+    }
+
+    .top-btn:hover {
+      transform: scale(1.1);
+      background: white;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 768px) {
+      header {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      section {
+        padding: 80px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <h2>AmmarDev</h2>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="mode-btn" onclick="toggleMode()">Dark / Light</button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content hidden">
+      <h1>Build Your <span>Premium Website</span><br>With Modern Design</h1>
+      <p>
+        I create professional, responsive and attractive websites for businesses, stores,
+        portfolios and personal brands. Your website will look premium and load fast on all devices.
+      </p>
+      <a href="#services" class="btn">Explore Services</a>
+      <a href="#contact" class="btn btn2">Contact Now</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title hidden">About Me</h2>
+    <p class="section-text hidden">
+      I am a creative web developer who designs modern websites with smooth animations,
+      strong UI/UX and premium look. I can build personal, business and e-commerce websites.
+    </p>
+
+    <div class="about-box">
+      <div class="about-card hidden">
+        <h3>Modern Design</h3>
+        <p>I create modern and premium layouts with clean design and stylish colors.</p>
+      </div>
+
+      <div class="about-card hidden">
+        <h3>Fast Performance</h3>
+        <p>Websites are optimized for fast loading and smooth user experience.</p>
+      </div>
+
+      <div class="about-card hidden">
+        <h3>Mobile Friendly</h3>
+        <p>Fully responsive website for mobile, tablet and desktop.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2 class="section-title hidden">My Services</h2>
+    <p class="section-text hidden">Here are the types of websites I can create for you.</p>
+
+    <div class="services-box">
+      <div class="service hidden">
+        <h3>Business Website</h3>
+        <p>Professional websites for companies, shops, and brands.</p>
+      </div>
+
+      <div class="service hidden">
+        <h3>E-Commerce Store</h3>
+        <p>Online shopping store with products and order system.</p>
+      </div>
+
+      <div class="service hidden">
+        <h3>Portfolio Website</h3>
+        <p>Personal portfolio website for developers, designers, and freelancers.</p>
+      </div>
+
+      <div class="service hidden">
+        <h3>Landing Page</h3>
+        <p>Attractive landing pages for ads, marketing and campaigns.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <h2 class="section-title hidden">Portfolio Projects</h2>
+    <p class="section-text hidden">Some example projects that I can create for you.</p>
+
+    <div class="portfolio-box">
+      <div class="project hidden">
+        <h3>Online Store Website</h3>
+        <p>A modern shopping store with product display, cart system and checkout form.</p>
+      </div>
+
+      <div class="project hidden">
+        <h3>Restaurant Website</h3>
+        <p>Beautiful website for restaurants with menu, location, and online booking.</p>
+      </div>
+
+      <div class="project hidden">
+        <h3>Tuition / Academy Website</h3>
+        <p>A complete website for tuition centers with admission form and details.</p>
+      </div>
+
+      <div class="project hidden">
+        <h3>Professional Portfolio</h3>
+        <p>Premium portfolio website with animations, skills and contact section.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h2 class="section-title hidden">Gallery</h2>
+    <p class="section-text hidden">Some beautiful website designs examples.</p>
+
+    <div class="gallery-box">
+      <div class="gallery-card hidden">
+        <img src="https://picsum.photos/400/200?random=1" alt="Gallery Image">
+        <h4>Modern Landing Page</h4>
+      </div>
+
+      <div class="gallery-card hidden">
+        <img src="https://picsum.photos/400/200?random=2" alt="Gallery Image">
+        <h4>Business Website</h4>
+      </div>
+
+      <div class="gallery-card hidden">
+        <img src="https://picsum.photos/400/200?random=3" alt="Gallery Image">
+        <h4>E-Commerce Store</h4>
+      </div>
+
+      <div class="gallery-card hidden">
+        <img src="https://picsum.photos/400/200?random=4" alt="Gallery Image">
+        <h4>Portfolio Design</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <h2 class="section-title hidden">Client Testimonials</h2>
+    <p class="section-text hidden">What clients say about my services.</p>
+
+    <div class="testimonials-box">
+      <div class="testimonial hidden">
+        <h3>Ali Khan</h3>
+        <p>"Ammar created a professional website for my business. Great design and fast delivery!"</p>
+      </div>
+
+      <div class="testimonial hidden">
+        <h3>Sara Ahmed</h3>
+        <p>"Very smooth animations and premium look. I really liked the portfolio website!"</p>
+      </div>
+
+      <div class="testimonial hidden">
+        <h3>Usman Raza</h3>
+        <p>"Amazing developer! My e-commerce store is working perfectly. Highly recommended."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title hidden">Contact Me</h2>
+    <p class="section-text hidden">If you want a premium website, contact me now.</p>
+
+    <div class="contact-form hidden">
+      <form onsubmit="sendMessage(event)">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+
+      <p style="margin-top:15px; text-align:center; opacity:0.8;">
+        Or WhatsApp me directly: <b style="color:#00ffcc;">0315-8949354</b>
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 AmmarDev | All Rights Reserved | Premium Website Design
+  </footer>
+
+  <!-- WHATSAPP BUTTON -->
+  <a class="whatsapp-btn" href="https://wa.me/923158949354" target="_blank">
+    WhatsApp Me
+  </a>
+
+  <!-- BACK TO TOP BUTTON -->
+  <div class="top-btn" onclick="scrollToTop()">↑</div>
+
+  <script>
+    // Scroll animation
+    const hiddenElements = document.querySelectorAll(".hidden");
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    });
+
+    hiddenElements.forEach((el) => observer.observe(el));
+
+    // Contact form alert
+    function sendMessage(event) {
+      event.preventDefault();
+      let name = document.getElementById("name").value;
+      alert("Thank you " + name + "! Your message has been sent successfully.");
+      document.querySelector("form").reset();
+    }
+
+    // Dark / Light Mode
+    function toggleMode() {
+      document.body.classList.toggle("light-mode");
+    }
+
+    // Back to top button show/hide
+    window.onscroll = function () {
+      let topBtn = document.querySelector(".top-btn");
+      if (document.documentElement.scrollTop > 300) {
+        topBtn.style.display = "block";
+      } else {
+        topBtn.style.display = "none";
+      }
+    };
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+
+</body>
+</html>
